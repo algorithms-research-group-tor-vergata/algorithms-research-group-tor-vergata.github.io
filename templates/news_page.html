@@ -4,10 +4,11 @@
 <h1>News</h1>
 
 <ul>
-{% for item in items %}
+    {% for item in items %}
     <li style="margin-bottom: 1.5em;">
-        <h3>
-            <a href="/news/{{ item.id }}">{{ item.metadata.title }}</a>
+        <h3 class="text-2xl font-bold text-heading">
+            <a class="font-medium text-fg-brand hover:underline " href="/news/{{ item.id }}">
+                {{ item.metadata.title}}</a>
         </h3>
 
         <small>{{ item.metadata.date }}</small><br>
@@ -18,12 +19,12 @@
         <p>
             Tags:
             {% for t in item.metadata.tags %}
-                <a href="/tag/{{ t }}">#{{ t }}</a>
+            <a href="/tag/{{ t }}">#{{ t }}</a>
             {% endfor %}
         </p>
         {% endif %}
     </li>
-{% endfor %}
+    {% endfor %}
 </ul>
 
 {% endblock %}
