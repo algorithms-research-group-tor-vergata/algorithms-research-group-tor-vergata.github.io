@@ -1,4 +1,5 @@
 from pathlib import Path
+from pprint import pprint
 import markdown
 import frontmatter
 from pybtex.database import parse_file
@@ -122,7 +123,45 @@ def load_publications():
         raise FileNotFoundError("publications.bib non trovato")
 
     bib_data = parse_file(str(BIB_FILE))
-    return bib_data.entries
+    entries = dict()
+    for key in bib_data.entries:
+        entries[key] = {
+            "bibtex": bib_data.entries[key].to_string("bibtex"),
+            "title": bib_data.entries[key].fields.get("title", ""),
+            "year": bib_data.entries[key].fields.get("year", ""),
+            "journal": bib_data.entries[key].fields.get("journal", ""),
+            "doi": bib_data.entries[key].fields.get("doi", ""),
+            "authors": [
+                author_name(name)
+                for name in bib_data.entries[key].persons.get("author", [])
+            ],
+        }
+
+    return entries
+
+
+def author_name(author):
+    """
+    Restituisce il nome completo di un autore pybtex.
+    """
+    author_str = str(author)
+    # replace \'{_} with accented characters
+    author_str = (
+        author_str.replace("\\'{a}", "á")
+        .replace("\\'{e}", "é")
+        .replace("\\'{i}", "í")
+        .replace("\\'{o}", "ó")
+        .replace("\\'{u}", "ú")
+    )
+    # replace \`{_} with accented characters
+    author_str = (
+        author_str.replace("\\`{a}", "à")
+        .replace("\\`{e}", "è")
+        .replace("\\`{i}", "ì")
+        .replace("\\`{o}", "ò")
+        .replace("\\`{u}", "ù")
+    )
+    return " ".join(author_str.split(", ")[::-1])
 
 
 # === UTILITY ===================================================================

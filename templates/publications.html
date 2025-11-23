@@ -6,8 +6,10 @@
 <ul>
     {% for key, entry in entries.items() %}
     <li>
-        <strong>{{ entry.fields.title }}</strong><br>
-        {{ entry.persons['author'] | map(attribute='last') | join(', ') }} — {{ entry.fields.year }}
+        <strong>{{ entry.title }}</strong><br>
+        {{ entry.authors | join(', ') }} — <em>{{ entry.journal }} ({{ entry.year }})</em> <br>
+        {% if entry.doi %}DOI: <a href="https://doi.org/{{ entry.doi }}">{{ entry.doi }}</a>{% endif %}
+        <button onclick="this.nextElementSibling.style.display = this.nextElementSibling.style.display === 'none' ? 'block' : 'none'">BibTeX</button> <pre style="display:none">{{ entry.bibtex }}</pre>
     </li>
     {% endfor %}
 </ul>
