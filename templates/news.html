@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>{{ metadata.title }}</h1>
+<small>{{ metadata.date }}</small>
+{% if metadata.tags %}
+<p>
+    Tags:
+    {% for t in metadata.tags %}
+    <a href="/tag/{{ t }}">#{{ t }}</a>
+    {% endfor %}
+</p>
+{% endif %}
+<p>
+    Author: {{ metadata.author }}
+</p>
+
+<hr>
+
+<div>
+    {{ content|safe }}
+</div>
+{% endblock %}

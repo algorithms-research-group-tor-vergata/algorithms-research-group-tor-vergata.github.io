@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Publications</h1>
+
+<ul>
+    {% for key, entry in entries.items() %}
+    <li>
+        <strong>{{ entry.fields.title }}</strong><br>
+        {{ entry.persons['author'] | map(attribute='last') | join(', ') }} — {{ entry.fields.year }}
+    </li>
+    {% endfor %}
+</ul>
+
+{% endblock %}

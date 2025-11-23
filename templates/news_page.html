@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>News</h1>
+
+<ul>
+{% for item in items %}
+    <li style="margin-bottom: 1.5em;">
+        <h3>
+            <a href="/news/{{ item.id }}">{{ item.metadata.title }}</a>
+        </h3>
+
+        <small>{{ item.metadata.date }}</small><br>
+
+        <div>{{ item.preview|safe }}</div>
+
+        {% if item.metadata.tags %}
+        <p>
+            Tags:
+            {% for t in item.metadata.tags %}
+                <a href="/tag/{{ t }}">#{{ t }}</a>
+            {% endfor %}
+        </p>
+        {% endif %}
+    </li>
+{% endfor %}
+</ul>
+
+{% endblock %}

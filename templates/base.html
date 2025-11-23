@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>{{ title if title else "ARGV" }}</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+
+<body>
+
+    <header>
+        <img src="/static/img/logo.png" alt="ARGV logo" height="60">
+
+        <nav>
+            <a href="/">Home</a>
+            <a href="/page/members">Members</a>
+            <a href="/page/projects">Projects</a>
+            <a href="/news">News</a>
+            <a href="/publications">Publications</a>
+        </nav>
+    </header>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer>
+        <p>© 2025 ARGV – Algorithm Research Group tor Vergata</p>
+    </footer>
+
+</body>
+
+</html>
