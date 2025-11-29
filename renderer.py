@@ -3,6 +3,7 @@ from pprint import pprint
 import markdown
 import frontmatter
 from pybtex.database import parse_file
+from bs4 import BeautifulSoup
 
 # === PATHS ====================================================================
 
@@ -173,3 +174,24 @@ def list_pages():
     Utile per generare navigation dinamica in futuro.
     """
     return [f.stem for f in PAGES_DIR.glob("*.md")]
+
+
+def process_html(html: str) -> str:
+    soup = BeautifulSoup(html, "html.parser")
+
+    # Header styling — aggiungi quello che vuoi
+    header_classes = {
+        "h1": "text-4xl font-bold mt-6 mb-4",
+        "h2": "text-3xl font-semibold mt-5 mb-3",
+        "h3": "text-2xl font-semibold mt-4 mb-2",
+        "h4": "text-xl font-semibold mt-3 mb-2",
+    }
+
+    for tag_name, classes in header_classes.items():
+        for tag in soup.find_all(tag_name):
+            if "class" in tag.attrs:
+                tag["class"].append(classes)
+            else:
+                tag["class"] = classes
+
+    return str(soup)

@@ -10,6 +10,7 @@ from renderer import (
     load_news,
     load_all_news,
     load_publications,
+    process_html,
 )
 from pprint import pprint
 
@@ -83,6 +84,20 @@ def news(news_id):
 def publications():
     entries = load_publications()
     return render_template("publications.html", entries=entries, title="Publications")
+
+
+@app.after_request
+def apply_markdown_header_styling(response):
+    content_type = response.headers.get("Content-Type", "")
+
+    # Applichiamo SOLO alle pagine HTML (non immagini, CSS, JSON, ecc.)
+    if "text/html" in content_type:
+        try:
+            response.set_data(process_html(response.get_data(as_text=True)))
+        except Exception as e:
+            print("Errore BS4:", e)
+
+    return response
 
 
 # =============================================================================
