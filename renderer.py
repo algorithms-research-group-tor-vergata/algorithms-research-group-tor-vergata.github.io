@@ -4,6 +4,7 @@ import markdown
 import frontmatter
 from pybtex.database import parse_file
 from bs4 import BeautifulSoup
+import json
 
 # === PATHS ====================================================================
 
@@ -11,6 +12,7 @@ CONTENT_DIR = Path("content")
 PAGES_DIR = CONTENT_DIR / "pages"
 NEWS_DIR = CONTENT_DIR / "news"
 BIB_FILE = CONTENT_DIR / "publications.bib"
+MEMBERS_DIR = CONTENT_DIR / "members"
 
 
 # === MARKDOWN RENDERING ========================================================
@@ -163,6 +165,36 @@ def author_name(author):
         .replace("\\`{u}", "ù")
     )
     return " ".join(author_str.split(", ")[::-1])
+
+
+# === MEMBERS ======================================================================
+def load_members():
+    """
+    Carica il file members.json e restituisce la lista dei membri.
+    """
+    main_file = MEMBERS_DIR / "main.json"
+    post_doc_file = MEMBERS_DIR / "post-doc.json"
+    phd_file = MEMBERS_DIR / "phd.json"
+
+    if not main_file.exists():
+        raise FileNotFoundError("members/main.json non trovato")
+    if not post_doc_file.exists():
+        raise FileNotFoundError("members/post-doc.json non trovato")
+    if not phd_file.exists():
+        raise FileNotFoundError("members/phd.json non trovato")
+
+    with open(main_file, "r", encoding="utf-8") as f:
+        main_members = json.load(f)
+    with open(post_doc_file, "r", encoding="utf-8") as f:
+        post_doc_members = json.load(f)
+    with open(phd_file, "r", encoding="utf-8") as f:
+        phd_members = json.load(f)
+
+    return {
+        "main": main_members,
+        "post-doc": post_doc_members,
+        "phd": phd_members,
+    }
 
 
 # === UTILITY ===================================================================

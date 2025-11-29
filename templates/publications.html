@@ -5,16 +5,15 @@
 
 <ul>
     {% for key, entry in entries.items() %}
-    <li>
+    <li
+        class="bg-white block p-6 border border-2 rounded-xl mb-6 shadow-xs hover:shadow-lg transition-shadow duration-200">
         <strong>{{ entry.title }}</strong><br>
         {{ entry.authors | join(', ') }} — <em>{{ entry.journal }} ({{ entry.year }})</em> <br>
         {% if entry.doi %}DOI: <a href="https://doi.org/{{ entry.doi }}" target="_blank">{{ entry.doi }}</a>{% endif %}
-        <button 
-        type="button"
-        class="text-white bg-blue-600 box-border border border-transparent hover:bg-blue-700 focus:ring-4 focus:ring-blue-500 shadow-xs font-medium leading-5 rounded-xl text-sm px-2 py-1.5 focus:outline-none cursor-pointer"
-        onclick="this.nextElementSibling.style.display = this.nextElementSibling.style.display === 'none' ? 'block' : 'none'"
-        >
-        BibTeX
+        <button type="button"
+            class="text-white bg-blue-600 box-border border border-transparent hover:bg-blue-700 focus:ring-4 focus:ring-blue-500 shadow-xs font-medium leading-5 rounded-xl text-sm px-2 py-1.5 focus:outline-none cursor-pointer"
+            onclick="this.nextElementSibling.style.display = this.nextElementSibling.style.display === 'none' ? 'block' : 'none'">
+            BibTeX
         </button>
         <pre class="mt-4" style="display:none">{{ entry.bibtex }}</pre>
     </li>

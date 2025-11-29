@@ -10,6 +10,7 @@ from renderer import (
     load_news,
     load_all_news,
     load_publications,
+    load_members,
     process_html,
 )
 from pprint import pprint
@@ -84,6 +85,18 @@ def news(news_id):
 def publications():
     entries = load_publications()
     return render_template("publications.html", entries=entries, title="Publications")
+
+
+@app.route("/members")
+def members():
+    members = load_members()
+    return render_template(
+        "members.html",
+        members=members["main"],
+        post_doc=members["post-doc"],
+        phd=members["phd"],
+        title="Members",
+    )
 
 
 @app.after_request
