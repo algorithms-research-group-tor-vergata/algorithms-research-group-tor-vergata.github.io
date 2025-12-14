@@ -6,15 +6,20 @@
 <ul>
     {% for member in members %}
     <li
-        class="max-w-2xl bg-white block p-6 border border-2 rounded-xl mb-6 shadow-xs hover:shadow-lg transition-shadow duration-200">
-        <h3>{{ member.name }}</h3>
+        class="max-w-2xl bg-white block p-6 border border-2 mb-6 shadow-xs hover:shadow-lg transition-shadow duration-200">
+        <!-- class="max-w-2xl bg-white block p-6 border border-2 rounded-xl mb-6 shadow-xs hover:shadow-lg transition-shadow duration-200"> -->
+
+        <span class="text-2xl font-semibold">{{ member.name }}</span>
+        <br>
         <em class="italic text-lg">{{ member.role }}</em>
         <div class="mt-3">{{ member.bio | safe }}</div>
 
         <ul class="mt-4 list-disc list-inside">
-            <li> Email: <a href="mailto:{{ member.email }}">{{ member.email }}</a> </li>
+            {% if member.email %}
+            <li> Email: <a class="underline" href="mailto:{{ member.email }}">{{ member.email }}</a> </li>
+            {% endif %}
             {% if member.page %}
-            <li> Website: <a href="{{ member.page }}" target="_blank">{{ member.page }}</a> </li>
+            <li> Website: <a class="underline" href="{{ member.page }}" target="_blank">{{ member.page }}</a> </li>
             {% endif %}
         </ul>
     </li>
@@ -27,15 +32,18 @@
 <ul>
     {% for member in post_doc %}
     <li
-        class="max-w-2xl bg-white block p-6 border border-2 rounded-xl mb-6 shadow-xs hover:shadow-lg transition-shadow duration-200">
-        <h3>{{ member.name }}</h3>
+        class="max-w-2xl bg-white block p-6 border border-2 mb-6 shadow-xs hover:shadow-lg transition-shadow duration-200">
+        <span class="text-2xl font-semibold">{{ member.name }}</span>
+        <br>
         <em class="italic text-lg">{{ member.role }}</em>
         <div class="mt-3">{{ member.bio | safe }}</div>
 
         <ul class="mt-4 list-disc list-inside">
-            <li> Email: <a href="mailto:{{ member.email }}">{{ member.email }}</a> </li>
+            {% if member.email %}
+            <li> Email: <a class="underline" href="mailto:{{ member.email }}">{{ member.email }}</a> </li>
+            {% endif %}
             {% if member.page %}
-            <li> Website: <a href="{{ member.page }}" target="_blank">{{ member.page }}</a> </li>
+            <li> Website: <a class="underline" href="{{ member.page }}" target="_blank">{{ member.page }}</a> </li>
             {% endif %}
         </ul>
     </li>
@@ -48,15 +56,18 @@
 <ul>
     {% for member in phd %}
     <li
-        class="max-w-2xl bg-white block p-6 border border-2 rounded-xl mb-6 shadow-xs hover:shadow-lg transition-shadow duration-200">
-        <h3>{{ member.name }}</h3>
+        class="max-w-2xl bg-white block p-6 border border-2 mb-6 shadow-xs hover:shadow-lg transition-shadow duration-200">
+        <span class="text-2xl font-semibold">{{ member.name }}</span>
+        <br>
         <em class="italic text-lg">{{ member.role }}</em>
         <div class="mt-3">{{ member.bio | safe }}</div>
 
-        <ul class="mt list-disc list-inside">
-            <li> Email: <a href="mailto:{{ member.email }}">{{ member.email }}</a> </li>
+        <ul class="mt-4 list-disc list-inside">
+            {% if member.email %}
+            <li> Email: <a class="underline" href="mailto:{{ member.email }}">{{ member.email }}</a> </li>
+            {% endif %}
             {% if member.page %}
-            <li> Website: <a href="{{ member.page }}" target="_blank">{{ member.page }}</a> </li>
+            <li> Website: <a class="underline" href="{{ member.page }}" target="_blank">{{ member.page }}</a> </li>
             {% endif %}
         </ul>
     </li>
