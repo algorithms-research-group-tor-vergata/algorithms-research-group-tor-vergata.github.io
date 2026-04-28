@@ -2,20 +2,27 @@
 
 {% block content %}
 <h1>{{ metadata.title }}</h1>
-<small>{{ metadata.date }}</small>
+<!-- <small>{{ metadata.date }}</small> -->
+<time class="bg-white border border-2 text-xs font-medium px-1.5 py-0.5 rounded mb-4 inline-block">
+    {{ metadata.date.strftime('%B %d, %Y') }}
+</time>
+
 {% if metadata.tags %}
 <p>
-    Tags:
+    🏷️
     {% for t in metadata.tags %}
-    <a href="/tag/{{ t }}">#{{ t }}</a>
+    <a class="bg-blue-500 text-white text-xs font-medium px-1.5 py-0.5 rounded mb-4 inline-block" href="/tag/{{ t }}">#{{ t }}</a>
     {% endfor %}
 </p>
 {% endif %}
-<p>
-    Author: {{ metadata.author }}
-</p>
 
-<hr>
+{% if metadata.author %}
+<p>
+    <span class="font-bold">Author:</span> {{ metadata.author }}
+</p>
+{% endif %}
+
+<hr class="h-[2px] mx-auto my-4 bg-black border-0 rounded-sm md:my-6">
 
 <div>
     {{ content|safe }}

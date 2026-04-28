@@ -216,7 +216,12 @@ def list_pages():
     return [f.stem for f in PAGES_DIR.glob("*.md")]
 
 
-def process_html(html: str) -> str:
+def process_html(html: str, skip_list_style: bool = False) -> str:
+    """
+    This function takes an HTML string, parses it with BeautifulSoup, and adds custom CSS classes to header tags (h1, h2, h3, h4) for styling purposes.
+    It then returns the modified HTML as a string.
+    """
+
     soup = BeautifulSoup(html, "html.parser")
 
     # Header styling — aggiungi quello che vuoi
@@ -233,5 +238,14 @@ def process_html(html: str) -> str:
                 tag["class"].append(classes)
             else:
                 tag["class"] = classes
+
+    # add list-disc and list-inside to all ul, ecept for the  base template (already styled)
+    if not skip_list_style:
+        for ul in soup.find_all("ul"):
+            if "class" in ul.attrs:
+                ul["class"].append("list-disc")
+                ul["class"].append("list-inside")
+            else:
+                ul["class"] = "list-disc list-inside"
 
     return str(soup)
