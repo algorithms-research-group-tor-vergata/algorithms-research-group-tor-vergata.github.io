@@ -95,6 +95,7 @@ def members():
         members=members["main"],
         post_doc=members["post-doc"],
         phd=members["phd"],
+        alumni=members["alumni"],
         title="Members",
     )
 
@@ -112,6 +113,10 @@ def apply_markdown_header_styling(response):
 
     return response
 
+# not found error handler
+@app.errorhandler(404)
+def page_not_found(e):
+    return render_template("404.html", title="Page Not Found"), 404
 
 # =============================================================================
 # MAIN

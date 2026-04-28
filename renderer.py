@@ -175,6 +175,7 @@ def load_members():
     main_file = MEMBERS_DIR / "main.json"
     post_doc_file = MEMBERS_DIR / "post-doc.json"
     phd_file = MEMBERS_DIR / "phd.json"
+    alumni_file = MEMBERS_DIR / "alumni.json"
 
     if not main_file.exists():
         raise FileNotFoundError("members/main.json non trovato")
@@ -182,6 +183,8 @@ def load_members():
         raise FileNotFoundError("members/post-doc.json non trovato")
     if not phd_file.exists():
         raise FileNotFoundError("members/phd.json non trovato")
+    if not alumni_file.exists():
+        raise FileNotFoundError("members/alumni.json non trovato")
 
     with open(main_file, "r", encoding="utf-8") as f:
         main_members = json.load(f)
@@ -189,11 +192,16 @@ def load_members():
         post_doc_members = json.load(f)
     with open(phd_file, "r", encoding="utf-8") as f:
         phd_members = json.load(f)
+    with open(alumni_file, "r", encoding="utf-8") as f:
+        alumni_members = json.load(f)
+
+    print(alumni_members)
 
     return {
         "main": main_members,
         "post-doc": post_doc_members,
         "phd": phd_members,
+        "alumni": alumni_members,
     }
 
 

@@ -15,7 +15,7 @@
             onclick="this.nextElementSibling.style.display = this.nextElementSibling.style.display === 'none' ? 'block' : 'none'">
             BibTeX
         </button>
-        <pre class="mt-4" style="display:none">{{ entry.bibtex }}</pre>
+        <pre class="mt-4 overflow-auto" style="display:none">{{ entry.bibtex }}</pre>
     </li>
     {% endfor %}
 </ul>
