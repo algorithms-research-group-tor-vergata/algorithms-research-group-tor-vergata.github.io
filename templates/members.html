@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% from "member_card.html" import render_member %}
+{% from "hline.html" import render_hline %}
 
 {% block content %}
 <h1>Members</h1>
@@ -10,7 +11,7 @@
     {% endfor %}
 </ul>
 
-<hr class="h-[2px] mx-auto my-8 bg-black border-0 rounded-sm md:my-10">
+{{ render_hline() }}
 
 <h2>Post-doc</h2>
 <ul>
@@ -19,7 +20,7 @@
     {% endfor %}
 </ul>
 
-<hr class="h-[2px] mx-auto my-8 bg-black border-0 rounded-sm md:my-10">
+{{ render_hline() }}
 
 <h2>PhD Students</h2>
 <ul>
@@ -28,7 +29,7 @@
     {% endfor %}
 </ul>
 
-<hr class="h-[2px] mx-auto my-8 bg-black border-0 rounded-sm md:my-10">
+{{ render_hline() }}
 
 <h2>Alumni</h2>
 <ul>
