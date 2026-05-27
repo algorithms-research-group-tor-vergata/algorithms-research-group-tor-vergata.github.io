@@ -224,7 +224,7 @@ def process_html(html: str, skip_list_style: bool = False) -> str:
 
     soup = BeautifulSoup(html, "html.parser")
 
-    # Header styling — aggiungi quello che vuoi
+    # Header styling
     header_classes = {
         "h1": "text-4xl font-bold mt-6 mb-4",
         "h2": "text-3xl font-semibold mt-5 mb-3",
@@ -239,7 +239,7 @@ def process_html(html: str, skip_list_style: bool = False) -> str:
             else:
                 tag["class"] = classes
 
-    # add list-disc and list-inside to all ul, ecept for the  base template (already styled)
+    # add list-disc and list-inside to all ul, ecept for the base template (already styled)
     if not skip_list_style:
         for ul in soup.find_all("ul"):
             if "class" in ul.attrs:
@@ -247,5 +247,21 @@ def process_html(html: str, skip_list_style: bool = False) -> str:
                 ul["class"].append("list-inside")
             else:
                 ul["class"] = "list-disc list-inside"
+
+    # link styling only for links inside post content (not nav/header/footer or headings)
+    link_classes = ["text-blue-600", "hover:underline"]
+    for a in soup.find_all("a"):
+
+        # skip links in navigation, header, footer, heading tags
+        if a.find_parent(["nav", "header", "footer", "h1", "h2", "h3", "h4"]):
+            continue
+
+        if "class" in a.attrs:
+            if isinstance(a["class"], list):
+                a["class"].extend(link_classes)
+            else:
+                a["class"] = [a["class"]] + link_classes
+        else:
+            a["class"] = link_classes
 
     return str(soup)

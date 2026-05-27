@@ -113,10 +113,12 @@ def apply_markdown_header_styling(response):
 
     return response
 
+
 # not found error handler
 @app.errorhandler(404)
 def page_not_found(e):
     return render_template("404.html", title="Page Not Found"), 404
+
 
 # =============================================================================
 # MAIN
@@ -124,47 +126,3 @@ def page_not_found(e):
 
 if __name__ == "__main__":
     app.run(debug=True)
-
-
-# CONTENT_DIR = Path("content")
-# PAGES_DIR = CONTENT_DIR / "pages"
-# NEWS_DIR = CONTENT_DIR / "news"
-# BIBFILE = CONTENT_DIR / "publications.bib"
-
-
-# def render_markdown(path):
-#     """Legge file markdown con front matter e lo converte in HTML."""
-#     if not path.exists():
-#         abort(404)
-#     post = frontmatter.load(path)
-#     html = markdown.markdown(post.content, extensions=["fenced_code", "tables", "toc"])
-#     return post, html
-
-
-# @app.route("/")
-# def index():
-#     post, html = render_markdown(PAGES_DIR / "index.md")
-#     return render_template("page.html", title=post.get("title"), content=html)
-
-
-# @app.route("/page/<name>")
-# def page(name):
-#     post, html = render_markdown(PAGES_DIR / f"{name}.md")
-#     return render_template("page.html", title=post.get("title"), content=html)
-
-
-# @app.route("/news")
-# def news_list():
-#     news_items = []
-#     for file in NEWS_DIR.glob("*.md"):
-#         post, html = render_markdown(file)
-#         news_items.append((post, html))
-#     news_items.sort(key=lambda x: x[0].get("date", ""), reverse=True)
-#     return render_template("news.html", items=news_items)
-
-
-# @app.route("/publications")
-# def publications():
-#     bib_data = parse_file(str(BIBFILE))
-#     entries = bib_data.entries
-#     return render_template("publications.html", entries=entries)
