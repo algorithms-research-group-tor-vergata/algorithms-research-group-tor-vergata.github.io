@@ -16,6 +16,15 @@ flask --app app run
 
 Then you can now access the website at http://localhost:5000 in your web browser.
 
+## How to build the static website
+You can run the following command to build the static website:
+
+```bash
+python build.py
+```
+
+This will generate a `dist/` directory that contains the static files of the website. You can then deploy the contents of the `dist/` directory.
+
 ## Project structure
 ```
 .
