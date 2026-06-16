@@ -29,6 +29,7 @@ This will generate a `dist/` directory that contains the static files of the web
 ```
 .
 ├── app.py
+├── build.py
 ├── content
 │   ├── members
 │   │   ├── alumni.json
@@ -63,6 +64,7 @@ This will generate a `dist/` directory that contains the static files of the web
 ```
 
 - `app.py`: The main Flask application that defines the routes and handles the requests.
+- `build.py`: A script that generates the static HTML pages of the website.
 - `renderer.py`: A helper module that contains functions to render the content from the JSON files
 - `content/`: A directory that contains the content of the website, including member information, news, pages, and publications.
 - `static/`: A directory that contains the static files such as CSS and images.
@@ -74,7 +76,6 @@ This will generate a `dist/` directory that contains the static files of the web
 - `static/img/members/`: A directory that contains the profile pictures of the members.
 
 ## TODO
-- [ ] Deploy the website to a hosting service (e.g., Heroku, AWS, etc.). For now, you can run it locally on localhost:5000.
-- [ ] Add a script that automatically generates a static HTML pages of the website.
+- [x] Add a script that automatically generates a static HTML pages of the website.
 - [ ] Fill the website with content.
 - [ ] Add a contact form or contact information.
