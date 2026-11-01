@@ -1,4 +1,5 @@
-__pycache__/
-content/
-static/img/members/
+old/
 dist/
+__pycache__/
+*.py[cod]
+.venv/

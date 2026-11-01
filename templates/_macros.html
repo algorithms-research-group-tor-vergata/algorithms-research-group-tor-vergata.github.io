@@ -1,0 +1,63 @@
+{% macro publication(entry, compact=false) -%}
+<li class="publication{% if compact %} publication-compact{% endif %}">
+  <div class="publication-main">
+    <h3 class="publication-title">
+      {% if entry.url %}
+      <a href="{{ entry.url }}">{{ entry.title }}</a>
+      {% else %}
+      {{ entry.title }}
+      {% endif %}
+    </h3>
+    <p class="publication-authors">{{ entry.authors | join(', ') }}</p>
+    <p class="publication-venue">
+      {{ entry.venue }}{% if entry.venue %}<span aria-hidden="true"> · </span>{% endif %}{{ entry.year }}
+    </p>
+    <div class="publication-links">
+      {% if entry.doi %}
+      <a href="https://doi.org/{{ entry.doi }}">DOI <span aria-hidden="true">↗</span></a>
+      {% endif %}
+      {% if entry.arxiv %}
+      <a href="https://arxiv.org/abs/{{ entry.arxiv }}">arXiv <span aria-hidden="true">↗</span></a>
+      {% endif %}
+      {% if entry.code_url %}
+      <a href="{{ entry.code_url }}">Code <span aria-hidden="true">↗</span></a>
+      {% endif %}
+      {% if entry.url and not entry.doi and not entry.arxiv %}
+      <a href="{{ entry.url }}">Paper <span aria-hidden="true">↗</span></a>
+      {% endif %}
+    </div>
+    {% if not compact %}
+    <details class="bibtex">
+      <summary>BibTeX</summary>
+      <pre><code>{{ entry.bibtex }}</code></pre>
+    </details>
+    {% endif %}
+  </div>
+</li>
+{%- endmacro %}
+
+{% macro news_entry(item, compact=false) -%}
+<li class="news-entry{% if compact %} news-entry-compact{% endif %}">
+  <div class="news-meta">
+    <time class="news-date" datetime="{{ item.date.isoformat() }}">{{ item.date | format_date }}</time>
+    {% if item.draft | default(false) %}
+    <span class="draft-label">Draft preview</span>
+    {% endif %}
+  </div>
+  <div>
+    <h3>
+      <a href="{{ url(item.url) }}">
+        {{ item.title }} <span class="inline-arrow" aria-hidden="true">↗</span>
+      </a>
+    </h3>
+    <p>{{ item.summary }}</p>
+    {% if not compact and item.tag_links %}
+    <ul class="tag-list" aria-label="Topics">
+      {% for topic in item.tag_links %}
+      <li><a href="{{ url(topic.url) }}">{{ topic.label }}</a></li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+  </div>
+</li>
+{%- endmacro %}

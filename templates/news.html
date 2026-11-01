@@ -1,30 +1,27 @@
-{% extends "base.html" %}
+{% extends 'base.html' %}
 
 {% block content %}
-<h1>{{ metadata.title }}</h1>
-<!-- <small>{{ metadata.date }}</small> -->
-<time class="bg-white border border-2 text-xs font-medium px-1.5 py-0.5 rounded mb-4 inline-block">
-    {{ metadata.date.strftime('%B %d, %Y') }}
-</time>
-
-{% if metadata.tags %}
-<p>
-    🏷️
-    {% for t in metadata.tags %}
-    <a class="bg-blue-500 text-white text-xs font-medium px-1.5 py-0.5 rounded mb-4 inline-block" href="/tag/{{ t }}">#{{ t }}</a>
-    {% endfor %}
-</p>
-{% endif %}
-
-{% if metadata.author %}
-<p>
-    <span class="font-bold">Author:</span> {{ metadata.author }}
-</p>
-{% endif %}
-
-<hr class="h-[2px] mx-auto my-4 bg-black border-0 rounded-sm md:my-6">
-
-<div>
-    {{ content|safe }}
-</div>
+<article class="news-article">
+  <a class="back-link" href="{{ url('/news/') }}"><span aria-hidden="true">←</span> All news</a>
+  <header class="page-heading article-heading">
+    <p class="eyebrow">
+      <time datetime="{{ article.date.isoformat() }}">{{ article.date | format_date }}</time>
+    </p>
+    {% if article.draft | default(false) %}
+    <p class="draft-label">Draft preview · Unpublished</p>
+    {% endif %}
+    <h1>{{ article.title }}</h1>
+    {% if article.author %}
+    <p class="article-author">By {{ article.author }}</p>
+    {% endif %}
+    {% if article.tag_links %}
+    <ul class="tag-list" aria-label="Topics">
+      {% for topic in article.tag_links %}
+      <li><a href="{{ url(topic.url) }}">{{ topic.label }}</a></li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+  </header>
+  <div class="prose page-prose">{{ article.html | safe }}</div>
+</article>
 {% endblock %}

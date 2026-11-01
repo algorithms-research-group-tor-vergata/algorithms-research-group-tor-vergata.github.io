@@ -1,114 +1,70 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ title if title else "ARGV" }}</title>
-    <!-- <link rel="stylesheet" href="/static/css/style.css"> -->
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-    <!-- <link href="https://cdn.jsdelivr.net/npm/flowbite@4.0.1/dist/flowbite.min.css" rel="stylesheet" /> -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{{ page.description }}">
+  <meta name="theme-color" content="#f7f7f2">
+  <title>{{ page.title }} · {{ site.name }}</title>
+  {% if site.url %}
+  <link rel="canonical" href="{{ site.url.rstrip('/') }}{{ url(page.url) }}">
+  {% endif %}
+  <link rel="icon" href="{{ static_url('img/logo-small.png') }}" type="image/png">
+  <link rel="stylesheet" href="{{ static_url('css/style.css') }}">
+  <script src="{{ static_url('js/site.js') }}" defer></script>
 </head>
+<body class="section-{{ active_section or 'other' }}">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="{{ url('/') }}" aria-label="ARGV home">
+        <img src="{{ static_url('img/logo-small.png') }}" alt="" width="38" height="38">
+        <span class="brand-wordmark">argv<span class="brand-dot">.</span></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-controls="site-navigation" aria-expanded="false">
+        <span class="nav-toggle-label">Menu</span>
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none">
+          <path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.5"/>
+        </svg>
+      </button>
+      <nav id="site-navigation" class="site-nav" aria-label="Main navigation" data-expanded="false">
+        <ul>
+          {% for item in site.navigation %}
+          <li>
+            <a href="{{ url(item.url) }}"
+               {% if item.section == active_section %}class="is-active"{% endif %}
+               {% if item.url == page.url %}aria-current="page"{% endif %}>{{ item.label }}</a>
+          </li>
+          {% endfor %}
+        </ul>
+      </nav>
+    </div>
+  </header>
 
-<body class="min-h-screen flex flex-col">
+  <main id="main" class="shell main-content" tabindex="-1">
+    {% block content %}{% endblock %}
+  </main>
 
-    <header>
-        <!-- <img src="/static/img/logo.png" alt="ARGV logo" height="120">
-
-        <nav>
-            <a href="/">Home</a>
-            <a href="/page/members">Members</a>
-            <a href="/page/projects">Projects</a>
-            <a href="/news">News</a>
-            <a href="/publications">Publications</a>
-        </nav> -->
-
-
-        <nav class="bg-white fixed w-full z-20 top-0 start-0 border-b-2 z-20">
-            <div class="max-w-screen-xl flex flex-wrap items-center justify-between mx-auto px-4 py-3">
-                <a href="/" class="flex items-center space-x-3 rtl:space-x-reverse">
-                    <img src="/static/img/logo-small.png" class="h-8" alt="ARGV Logo" />
-                    <span class="self-center text-xl text-heading whitespace-nowrap"
-                        style="font-family: monospace">argv</span>
-                </a>
-                <button data-collapse-toggle="navbar-default" type="button"
-                    class="inline-flex items-center p-2 w-10 h-10 justify-center text-sm text-body rounded-base cursor-pointer md:hidden hover:bg-neutral-secondary-soft hover:text-heading focus:outline-none focus:ring-2 focus:ring-neutral-tertiary"
-                    aria-controls="navbar-default" aria-expanded="false">
-                    <span class="sr-only">Open main menu</span>
-                    <svg class="w-6 h-6" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
-                        fill="none" viewBox="0 0 24 24">
-                        <path stroke="currentColor" stroke-linecap="round" stroke-width="2"
-                            d="M5 7h14M5 12h14M5 17h14" />
-                    </svg>
-                </button>
-                <div class="hidden w-full md:block md:w-auto" id="navbar-default">
-                    <ol
-                        class="font-medium flex flex-col p-4 md:p-0 mt-4 border border-2 rounded-base bg-neutral-secondary-soft md:flex-row md:space-x-8 rtl:space-x-reverse md:mt-0 md:border-0 md:bg-neutral-primary">
-                        <li>
-                            <a href="/"
-                                class="block py-2 px-3 text-heading rounded hover:bg-neutral-tertiary md:hover:bg-transparent md:border-0 md:hover:text-fg-brand md:p-0 md:dark:hover:bg-transparent"
-                                aria-current="page" home-button-active-class=true>Home</a>
-                        </li>
-                        <li>
-                            <a href="/page/research"
-                                class="block py-2 px-3 text-heading rounded hover:bg-neutral-tertiary md:hover:bg-transparent md:border-0 md:hover:text-fg-brand md:p-0 md:dark:hover:bg-transparent">Research</a>
-                        </li>
-                        <li>
-                            <a href="/members"
-                                class="block py-2 px-3 text-heading rounded hover:bg-neutral-tertiary md:hover:bg-transparent md:border-0 md:hover:text-fg-brand md:p-0 md:dark:hover:bg-transparent">Members</a>
-                        </li>
-                        <li>
-                            <a href="/page/projects"
-                                class="block py-2 px-3 text-heading rounded hover:bg-neutral-tertiary md:hover:bg-transparent md:border-0 md:hover:text-fg-brand md:p-0 md:dark:hover:bg-transparent">Projects</a>
-                        </li>
-                        <li>
-                            <a href="/news"
-                                class="block py-2 px-3 text-heading rounded hover:bg-neutral-tertiary md:hover:bg-transparent md:border-0 md:hover:text-fg-brand md:p-0 md:dark:hover:bg-transparent">News</a>
-                        </li>
-                        <li>
-                            <a href="/publications"
-                                class="block py-2 px-3 text-heading rounded hover:bg-neutral-tertiary md:hover:bg-transparent md:border-0 md:hover:text-fg-brand md:p-0 md:dark:hover:bg-transparent">Publications</a>
-                            <!-- <li>
-                            <a href="/page/contact"
-                                class="block py-2 px-3 text-heading rounded hover:bg-neutral-tertiary md:hover:bg-transparent md:border-0 md:hover:text-fg-brand md:p-0 md:dark:hover:bg-transparent">Contact</a>
-                        </li> -->
-                    </ol>
-                </div>
-            </div>
-        </nav>
-
-    </header>
-
-    <main class="flex-1 container mx-auto mt-20 mb-10 px-4 z-0">
-        {% block content %}{% endblock %}
-    </main>
-
-
-    <footer class="bg-white rounded-base shadow-xs border border-2 border-default m-4">
-        <div class="w-full mx-auto max-w-screen-xl p-4 md:flex md:items-center md:justify-between">
-            <span class="text-sm text-body sm:text-center">© 2026 <a href="https://argv.it/"
-                    class="hover:underline">ARGV</a>. All Rights Reserved.
-            </span>
-            <ol class="flex flex-wrap items-center mt-3 text-sm font-medium text-body sm:mt-0">
-                <li>
-                    <a href="#" class="hover:underline me-4 md:me-6">About</a>
-                </li>
-                <li>
-                    <a href="#" class="hover:underline me-4 md:me-6">Privacy Policy</a>
-                </li>
-                <li>
-                    <a href="#" class="hover:underline me-4 md:me-6">Licensing</a>
-                </li>
-                <li>
-                    <a href="#" class="hover:underline">Contact</a>
-                </li>
-            </ol>
-        </div>
-    </footer>
-
-
+  <footer class="site-footer">
+    <div class="shell footer-main">
+      <div>
+        <a class="footer-name" href="{{ url('/') }}">{{ site.full_name }}</a>
+        <p>
+          <a href="{{ site.affiliation_url }}">{{ site.affiliation }}</a><br>
+          {{ site.location }}
+        </p>
+      </div>
+      <div class="footer-contact">
+        <span class="eyebrow">Stay in touch</span>
+        <a class="text-link" href="{{ url('/contact/') }}">
+          Contact the group <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+    <div class="shell footer-bottom">
+      <span>© {{ current_year }} {{ site.name }}</span>
+      <span>Algorithms. Research. Tor Vergata.</span>
+    </div>
+  </footer>
 </body>
-
-<script src="https://cdn.jsdelivr.net/npm/flowbite@4.0.1/dist/flowbite.min.js"></script>
-
 </html>

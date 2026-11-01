@@ -1,7 +1,24 @@
-{% extends "base.html" %}
+{% extends 'base.html' %}
 
 {% block content %}
-<article class="page">
-    {{ content|safe }}
-</article>
+<header class="page-heading">
+  <p class="eyebrow">{{ site.name }} / {{ page.title }}</p>
+  <h1>{{ page.title }}</h1>
+  {% if page.metadata.intro is defined %}
+  <p class="page-intro">{{ page.metadata.intro }}</p>
+  {% endif %}
+</header>
+
+{% if page.metadata.status | default('') == 'work-in-progress' %}
+<section class="work-in-progress prose" aria-labelledby="progress-title">
+  <span class="status-marker"><span aria-hidden="true"></span> Work in progress</span>
+  <h2 id="progress-title">A space for what comes next.</h2>
+  {{ page.html | safe }}
+  <a class="text-link" href="{{ url('/research/') }}">
+    Explore our research <span aria-hidden="true">↗</span>
+  </a>
+</section>
+{% else %}
+<article class="prose page-prose">{{ page.html | safe }}</article>
+{% endif %}
 {% endblock %}

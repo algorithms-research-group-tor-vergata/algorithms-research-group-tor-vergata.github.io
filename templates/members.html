@@ -1,41 +1,64 @@
-{% extends "base.html" %}
-{% from "member_card.html" import render_member %}
-{% from "hline.html" import render_hline %}
+{% extends 'base.html' %}
 
 {% block content %}
-<h1>Members</h1>
+<header class="page-heading">
+  <p class="eyebrow">{{ site.name }} / People</p>
+  <h1>People</h1>
+  <p class="page-intro">The researchers, students and collaborators who make up our group.</p>
+</header>
 
-<ul>
-    {% for member in members %}
-        {{ render_member(member) }}
+<nav class="section-nav" aria-label="People categories">
+  <ul>
+    {% for group in member_groups %}
+    {% if group.members %}
+    <li><a href="#{{ group.id }}">{{ group.label }}</a></li>
+    {% endif %}
     {% endfor %}
-</ul>
+  </ul>
+</nav>
 
-{{ render_hline() }}
-
-<h2>Post-doc</h2>
-<ul>
-    {% for member in post_doc %}
-        {{ render_member(member) }}
+{% for group in member_groups %}
+{% if group.members %}
+<section class="people-section" aria-labelledby="{{ group.id }}">
+  <h2 id="{{ group.id }}" class="group-heading">{{ group.label }}</h2>
+  <ul class="people-list">
+    {% for member in group.members %}
+    <li class="person" id="{{ member.id }}">
+      {% if member.photo %}
+      <img class="person-photo" src="{{ static_url(member.photo) }}" alt="{{ member.name }}"
+           width="104" height="104" loading="lazy">
+      {% else %}
+      <div class="person-monogram" aria-hidden="true">
+        {{ member.name.split()[0][0] }}{{ member.name.split()[-1][0] }}
+      </div>
+      {% endif %}
+      <div class="person-copy">
+        <h3>{{ member.name }}</h3>
+        <p class="person-role">{{ member.role }}</p>
+        <p class="person-bio">{{ member.bio }}</p>
+        {% if member.email or member.website %}
+        <ul class="person-links">
+          {% if member.email %}
+          <li>
+            <a href="mailto:{{ member.email }}">
+              Email <span class="visually-hidden">{{ member.name }}</span><span aria-hidden="true">↗</span>
+            </a>
+          </li>
+          {% endif %}
+          {% if member.website %}
+          <li>
+            <a href="{{ member.website }}">
+              Website <span class="visually-hidden">of {{ member.name }}</span><span aria-hidden="true">↗</span>
+            </a>
+          </li>
+          {% endif %}
+        </ul>
+        {% endif %}
+      </div>
+    </li>
     {% endfor %}
-</ul>
-
-{{ render_hline() }}
-
-<h2>PhD Students</h2>
-<ul>
-    {% for member in phd %}
-        {{ render_member(member) }}
-    {% endfor %}
-</ul>
-
-{{ render_hline() }}
-
-<h2>Alumni</h2>
-<ul>
-    {% for member in alumni %}
-        {{ render_member(member) }}
-    {% endfor %}
-</ul>
-
+  </ul>
+</section>
+{% endif %}
+{% endfor %}
 {% endblock %}

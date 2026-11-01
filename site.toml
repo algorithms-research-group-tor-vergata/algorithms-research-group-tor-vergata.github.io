@@ -1,0 +1,84 @@
+[site]
+name = "ARGV"
+full_name = "Algorithm Research Group"
+description = "Algorithms and data structures for dynamic data, complex networks and distributed systems."
+affiliation = "University of Rome Tor Vergata"
+affiliation_url = "https://www.uniroma2.it/"
+location = "Rome, Italy"
+url = "https://argv.it"
+base_path = ""
+email = ""
+
+[[navigation]]
+label = "Home"
+url = "/"
+section = "home"
+
+[[navigation]]
+label = "Research"
+url = "/research/"
+section = "research"
+
+[[navigation]]
+label = "People"
+url = "/members/"
+section = "members"
+
+[[navigation]]
+label = "Publications"
+url = "/publications/"
+section = "publications"
+
+[[navigation]]
+label = "Projects"
+url = "/projects/"
+section = "projects"
+
+[[navigation]]
+label = "News"
+url = "/news/"
+section = "news"
+
+[[member_groups]]
+id = "faculty"
+label = "Faculty"
+
+[[member_groups]]
+id = "postdocs"
+label = "Postdoctoral researchers"
+
+[[member_groups]]
+id = "phd"
+label = "PhD students"
+
+[[member_groups]]
+id = "collaborators"
+label = "Collaborators"
+
+[[member_groups]]
+id = "alumni"
+label = "Alumni"
+
+[[research_topics]]
+id = "streaming-and-sketching"
+title = "Streaming & sketching"
+description = "Compact summaries and efficient algorithms for large, changing data."
+url = "/research/#streaming-and-sketching"
+
+[[research_topics]]
+id = "graph-algorithms"
+title = "Graph algorithms"
+description = "Structure, distances and resilience in complex networks."
+url = "/research/#graph-algorithms"
+
+[[research_topics]]
+id = "distributed-systems"
+title = "Distributed dynamics"
+description = "Randomness, information spreading and consensus in networks."
+url = "/research/#distributed-systems"
+
+[[research_topics]]
+id = "blockchain"
+title = "Blockchain & networks"
+description = "Algorithmic and game-theoretic questions in decentralized systems."
+url = "/research/#blockchain"

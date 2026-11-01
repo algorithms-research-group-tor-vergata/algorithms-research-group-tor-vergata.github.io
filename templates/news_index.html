@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% from '_macros.html' import news_entry with context %}
+
+{% block content %}
+<header class="page-heading">
+  <p class="eyebrow">{{ site.name }} / News</p>
+  <h1>News &amp; notes</h1>
+  <p class="page-intro">Research updates, announcements and moments from the group.</p>
+</header>
+
+{% if news %}
+<ul class="news-list news-list-full">
+  {% for item in news %}
+  {{ news_entry(item) }}
+  {% endfor %}
+</ul>
+{% else %}
+<p class="empty-state">News from the group will appear here.</p>
+{% endif %}
+{% endblock %}

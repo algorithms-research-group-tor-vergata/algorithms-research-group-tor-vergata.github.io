@@ -1,52 +1,98 @@
-{% extends "base.html" %}
+{% extends 'base.html' %}
+{% from '_macros.html' import publication, news_entry with context %}
 
 {% block content %}
+<section class="home-hero" aria-labelledby="home-title">
+  <div class="hero-copy">
+    <p class="eyebrow">{{ page.metadata.eyebrow | default(site.affiliation) }}</p>
+    <h1 id="home-title">{{ page.metadata.headline | default(site.full_name ~ ' at Tor Vergata') }}</h1>
+    <div class="hero-intro prose">{{ page.html | safe }}</div>
+    <a class="text-link" href="{{ url('/research/') }}">
+      Research areas <span aria-hidden="true">↗</span>
+    </a>
+  </div>
+  <div class="hero-visual" aria-hidden="true">
+    <div class="hero-graph">
+      <img src="{{ static_url('img/logo-small.png') }}" alt="" width="277" height="277">
+    </div>
+    <span class="diagram-label diagram-label-bottom">ARGV / Tor Vergata</span>
+  </div>
+</section>
 
-<!-- figure of the logo -->
-<div class="flex justify-center mb-8">
-    <img src="/static/img/logo.png" alt="ARGV Logo" class="h-64 w-auto">
-</div>
-
-<article class="page">
-    {{ content|safe }}
-</article>
-
-<!-- <hr class="my-10 border-neutral-secondary"> -->
-<hr class="h-[2px] mx-auto my-8 bg-black border-0 rounded-sm md:my-10">
-
-<h2 class="text-2xl font-bold text-heading">Latest News</h2>
-
-<ol class="relative border-s-2 border-default">
-    {% for item in news %}
-    <li class="mb-5 ms-6">
-        <span
-            class="absolute flex items-center justify-center w-6 h-6 bg-brand-softer rounded-full -start-[0.8rem] ring-4 ring-buffer bg-white">
-            <svg class="w-3 h-3 text-fg-brand-strong" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24"
-                height="24" fill="none" viewBox="0 0 24 24">
-                <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                    d="M4 10h16m-8-3V4M7 7V4m10 3V4M5 20h14a1 1 0 0 0 1-1V7a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1Zm3-7h.01v.01H8V13Zm4 0h.01v.01H12V13Zm4 0h.01v.01H16V13Zm-8 4h.01v.01H8V17Zm4 0h.01v.01H12V17Zm4 0h.01v.01H16V17Z" />
-            </svg>
-        </span>
-        <time class="bg-white border border-2 text-xs font-medium px-1.5 py-0.5 rounded">
-            {{ item.metadata.date.strftime('%B %d, %Y') }}
-        </time>
-        <h3>
-            <a href="/news/{{ item.id }}">{{ item.metadata.title }}</a>
-        </h3>
-
-        <div>{{ item.preview|safe }}</div>
-
-        {% if item.metadata.tags %}
-        <p>
-            🏷️
-            {% for t in item.metadata.tags %}
-            <a class="bg-blue-500 text-white text-xs font-medium px-1.5 py-0.5 rounded"
-                href="/tag/{{ t }}">#{{ t }}</a>
-            {% endfor %}
-        </p>
-        {% endif %}
-    </li>
+<section class="home-section" aria-labelledby="research-title">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">01 / What we study</p>
+      <h2 id="research-title">Our research</h2>
+    </div>
+    <a class="quiet-link" href="{{ url('/research/') }}">
+      All research <span aria-hidden="true">↗</span>
+    </a>
+  </div>
+  <div class="research-grid">
+    {% for topic in research_topics %}
+    <article class="research-topic">
+      <span class="topic-index" aria-hidden="true">{{ '%02d' | format(loop.index) }}</span>
+      <h3>
+        <a href="{{ url(topic.url) }}">
+          {{ topic.title }} <span class="inline-arrow" aria-hidden="true">↗</span>
+        </a>
+      </h3>
+      <p>{{ topic.description }}</p>
+    </article>
     {% endfor %}
-</ol>
+  </div>
+</section>
 
+<section class="home-section" aria-labelledby="publications-title">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">02 / Recent work</p>
+      <h2 id="publications-title">Publications</h2>
+    </div>
+    <a class="quiet-link" href="{{ url('/publications/') }}">
+      All publications <span aria-hidden="true">↗</span>
+    </a>
+  </div>
+  {% if recent_publications %}
+  <ul class="publication-list home-publications">
+    {% for entry in recent_publications %}
+    {{ publication(entry, compact=true) }}
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p class="empty-state">Publications will be added here.</p>
+  {% endif %}
+</section>
+
+<section class="home-section" aria-labelledby="news-title">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">03 / From the group</p>
+      <h2 id="news-title">Latest news</h2>
+    </div>
+    <a class="quiet-link" href="{{ url('/news/') }}">
+      All news <span aria-hidden="true">↗</span>
+    </a>
+  </div>
+  {% if news %}
+  <ul class="news-list">
+    {% for item in news[:3] %}
+    {{ news_entry(item, compact=true) }}
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p class="empty-state">News from the group will appear here.</p>
+  {% endif %}
+</section>
+
+<aside class="people-invitation">
+  <div>
+    <h2>People</h2>
+    <p>Faculty, postdoctoral researchers, PhD students and collaborators.</p>
+  </div>
+  <a class="text-link" href="{{ url('/members/') }}">
+    View members <span aria-hidden="true">↗</span>
+  </a>
+</aside>
 {% endblock %}

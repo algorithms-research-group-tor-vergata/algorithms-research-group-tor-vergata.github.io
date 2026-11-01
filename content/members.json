@@ -1,0 +1,111 @@
+[
+  {
+    "id": "andrea-clementi",
+    "name": "Andrea Clementi",
+    "role": "Head of Research · Full Professor",
+    "group": "faculty",
+    "bio": "Andrea's research interests include randomized algorithms, information spreading and consensus in dynamic networks, and sketches for massive data streams.",
+    "email": "clementi@mat.uniroma2.it",
+    "photo": "img/members/andrea_clementi.jpg"
+  },
+  {
+    "id": "luciano-guala",
+    "name": "Luciano Gualà",
+    "role": "Associate Professor",
+    "group": "faculty",
+    "bio": "Luciano studies algorithmic game theory, fault-tolerant graph structures and approximation algorithms, with additional interests in the computational aspects of games and puzzles.",
+    "email": "guala@mat.uniroma2.it",
+    "website": "https://lucianoguala.github.io/homepage/",
+    "photo": "img/members/luciano_guala.jpg"
+  },
+  {
+    "id": "francesco-pasquale",
+    "name": "Francesco Pasquale",
+    "role": "Associate Professor",
+    "group": "faculty",
+    "bio": "Francesco studies the role of randomness in computation, with a particular focus on the design and analysis of randomized distributed algorithms.",
+    "email": "pasquale@mat.uniroma2.it",
+    "website": "https://www.mat.uniroma2.it/~pasquale/",
+    "photo": "img/members/francesco_pasquale.jpg"
+  },
+  {
+    "id": "luca-pepe-sciarria",
+    "name": "Luca Pepè Sciarria",
+    "role": "Postdoctoral Researcher",
+    "group": "postdocs",
+    "bio": "Luca's interests include algorithm engineering, data structures and practical algorithms for data mining. He received his PhD in Computer Science from the University of Rome Tor Vergata.",
+    "email": "luca.pepesciarria@gmail.com",
+    "photo": "img/members/luca_pepe_sciarria.jpg"
+  },
+  {
+    "id": "alessandro-straziota",
+    "name": "Alessandro Straziota",
+    "role": "PhD Student · Data Science",
+    "group": "phd",
+    "bio": "Alessandro studies data structures and randomized algorithms for dynamic and streaming data. He is supervised by Luciano Gualà and co-supervised by Andrea Clementi.",
+    "email": "alessandro.straziota@uniroma2.it",
+    "website": "https://alessandrostr95.github.io/alessandro-straziota/",
+    "photo": "img/members/alessandro_straziota.jpg"
+  },
+  {
+    "id": "andrea-bonifati",
+    "name": "Andrea Bonifati",
+    "role": "PhD Student · Data Science",
+    "group": "phd",
+    "bio": "Andrea is a PhD student in Data Science, supervised by Luciano Gualà and co-supervised by Francesco Pasquale. Further profile details will be added here."
+  },
+  {
+    "id": "mohamed-taki-eddine-abedesselam",
+    "name": "Mohamed Taki Eddine Abedesselam",
+    "role": "PhD Student · Blockchain and Distributed Ledger Technologies",
+    "group": "phd",
+    "bio": "Taki studies algorithmic and game-theoretic questions in distributed networks, with a focus on blockchain technologies and layer-2 protocols such as the Bitcoin Lightning Network. He is supervised by Francesco Pasquale.",
+    "email": "abedesselam@ing.uniroma2.it",
+    "website": "https://taki-abedesselam.github.io/"
+  },
+  {
+    "id": "luca-becchetti",
+    "name": "Luca Becchetti",
+    "role": "Associate Professor · Sapienza University of Rome",
+    "group": "collaborators",
+    "bio": "Luca is an Associate Professor at Sapienza University of Rome and a collaborator of the group."
+  },
+  {
+    "id": "davide-bilo",
+    "name": "Davide Bilò",
+    "role": "Associate Professor · University of L'Aquila",
+    "group": "collaborators",
+    "bio": "Davide is an Associate Professor at University of L'Aquila and a collaborator of the group."
+  },
+  {
+    "id": "stefano-leucci",
+    "name": "Stefano Leucci",
+    "role": "Associate Professor · University of L'Aquila",
+    "group": "collaborators",
+    "bio": "Stefano is an Associate Professor at University of L'Aquila and a collaborator of the group."
+  },
+  {
+    "id": "guido-proietti",
+    "name": "Guido Proietti",
+    "role": "Full Professor · University of L'Aquila",
+    "group": "collaborators",
+    "bio": "Guido is a Full Professor at University of L'Aquila and a collaborator of the group."
+  },
+  {
+    "id": "emanuele-natale",
+    "name": "Emanuele Natale",
+    "role": "Researcher · Université Côte d'Azur",
+    "group": "collaborators",
+    "bio": "Emanuele is a CNRS researcher (HDR) at Université Côte d'Azur, and a collaborator of the group."
+  },
+  {
+    "id": "fabio-giacomelli",
+    "name": "Fabio Giacomelli",
+    "role": "Former PhD Student",
+    "group": "alumni",
+    "bio": "Fabio's research interests connect algorithms and game theory with distributed networks, with a focus on blockchain technologies and payment networks such as the Bitcoin Lightning Network.",
+    "email": "fabio.giacomelli@uniroma2.it",
+    "website": "https://fabio-giacomelli.github.io/",
+    "photo": "img/members/fabio_giacomelli.jpg"
+  }
+]

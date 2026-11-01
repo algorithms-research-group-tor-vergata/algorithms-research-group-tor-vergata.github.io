@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% from '_macros.html' import news_entry with context %}
+
+{% block content %}
+<a class="back-link" href="{{ url('/news/') }}"><span aria-hidden="true">←</span> All news</a>
+<header class="page-heading">
+  <p class="eyebrow">News / Topic</p>
+  <h1>{{ tag }}</h1>
+  <p class="page-intro">Updates filed under {{ tag }}.</p>
+</header>
+<ul class="news-list news-list-full">
+  {% for item in tag_news %}
+  {{ news_entry(item) }}
+  {% endfor %}
+</ul>
+{% endblock %}

@@ -1,23 +1,33 @@
-{% extends "base.html" %}
+{% extends 'base.html' %}
+{% from '_macros.html' import publication with context %}
 
 {% block content %}
-<h1>Publications</h1>
+<header class="page-heading">
+  <p class="eyebrow">{{ site.name }} / Publications</p>
+  <h1>Publications</h1>
+  <p class="page-intro">Papers, proceedings and preprints from the group.</p>
+</header>
 
-<ul>
-    {% for key, entry in entries.items() %}
-    <li
-        class="bg-white block p-6 border border-2 rounded-xl mb-6 shadow-xs hover:shadow-lg transition-shadow duration-200">
-        <strong>{{ entry.title }}</strong><br>
-        {{ entry.authors | join(', ') }} — <em>{{ entry.journal }} ({{ entry.year }})</em> <br>
-        {% if entry.doi %}DOI: <a href="https://doi.org/{{ entry.doi }}" target="_blank">{{ entry.doi }}</a>{% endif %}
-        <button type="button"
-            class="text-white bg-blue-600 box-border border border-transparent hover:bg-blue-700 focus:ring-4 focus:ring-blue-500 shadow-xs font-medium leading-5 rounded-xl text-sm px-2 py-1.5 focus:outline-none cursor-pointer"
-            onclick="this.nextElementSibling.style.display = this.nextElementSibling.style.display === 'none' ? 'block' : 'none'">
-            BibTeX
-        </button>
-        <pre class="mt-4 overflow-auto" style="display:none">{{ entry.bibtex }}</pre>
-    </li>
+{% if grouped_publications %}
+<nav class="section-nav" aria-label="Publication years">
+  <ul>
+    {% for group in grouped_publications %}
+    <li><a href="#year-{{ group.year }}">{{ group.year }}</a></li>
     {% endfor %}
-</ul>
+  </ul>
+</nav>
 
+{% for group in grouped_publications %}
+<section class="publication-year" aria-labelledby="year-{{ group.year }}">
+  <h2 id="year-{{ group.year }}">{{ group.year }}</h2>
+  <ul class="publication-list">
+    {% for entry in group.entries %}
+    {{ publication(entry) }}
+    {% endfor %}
+  </ul>
+</section>
+{% endfor %}
+{% else %}
+<p class="empty-state">Publications will be added here.</p>
+{% endif %}
 {% endblock %}
