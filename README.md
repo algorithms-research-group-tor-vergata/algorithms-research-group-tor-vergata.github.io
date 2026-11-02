@@ -25,12 +25,15 @@ python build.py                         # Generate dist/
 python build.py --check                 # Validate a temporary build; leave output untouched
 python build.py --output preview        # Generate preview/ instead of dist/
 python build.py --base-path /group/     # Build for a host mounted at /group/
+python build.py --site-url https://example.org  # Override the canonical origin
 python build.py --include-drafts        # Include draft news explicitly
 ```
 
 Project paths are resolved relative to `build.py`, so the build can also run from another working directory. Relative `--output` paths are resolved from the project root; absolute output paths are supported.
 
 `--base-path` changes internal links and asset URLs. The host must mount the generated output at that prefix. The preview command above serves the output at `/`; use an empty base path for that preview.
+
+`--site-url` overrides the public origin used in canonical links without changing `site.toml`. Supply only the scheme and hostname, and use `--base-path` for any path below that origin.
 
 A successful build replaces the output directory after generation and validation. A failed build leaves the previous output intact. Generated output is disposable: edit source files, then rebuild.
 
@@ -158,6 +161,24 @@ python -m unittest discover -s tests -v
 
 ## Preview and hosting
 
-Publish the contents of `dist/` to a static file host. No Python process is needed in production. This repository does not automatically deploy anything.
+Publish the contents of `dist/` to a static file host. No Python process is needed in production.
+
+### GitHub Pages
+
+The repository includes `.github/workflows/pages.yml`. Once enabled, this workflow builds and deploys the site after pushes to `main`; it can also be started manually from the Actions tab. It uses only GitHub's official actions, installs the Python build dependencies, runs the generator tests, and uploads only `dist/` to Pages. Generated files stay out of Git, and `old/` is never published.
+
+To activate it:
+
+1. Commit and push the workflow and generator changes to the repository.
+2. In the repository's **Settings → Pages → Build and deployment**, set **Source** to **GitHub Actions**.
+3. In **Actions → Deploy GitHub Pages**, choose **Run workflow** on `main`. Subsequent pushes to `main` rebuild and publish automatically.
+
+For the current repository, the default public address is `https://alessandrostr95.github.io/ARGV-website/`. The workflow obtains the origin and base path from GitHub Pages, so CSS, images, navigation and canonical links use the correct deployment address without changing the local preview settings. If a custom domain is configured later, the same workflow uses that address.
+
+GitHub Free supports Pages in public repositories. Publishing from a private repository requires a supported paid plan. A private source repository does not by itself make the published site private. See the [GitHub Pages documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages) and [publishing-source configuration](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).
+
+The workflow has been prepared locally; enabling Pages and pushing these changes are separate steps.
+
+### Error page
 
 The build generates `404.html`. Preview it at [http://127.0.0.1:8000/404.html](http://127.0.0.1:8000/404.html). A production host must be configured to use that file for missing routes. Python's standard `http.server` uses its own response for unknown URLs and does not automatically serve the custom 404 page.

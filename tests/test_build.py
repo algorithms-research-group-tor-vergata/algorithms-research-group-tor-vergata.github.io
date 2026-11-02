@@ -228,6 +228,21 @@ class StaticBuildTests(unittest.TestCase):
         self.run_build("--check")
         self.assertFalse(self.output.exists())
 
+    def test_site_url_override_sets_canonical_urls_without_changing_config(self) -> None:
+        source = (self.project / "site.toml").read_bytes()
+        self.run_build("--site-url", "https://example.github.io/", "--base-path", "/group/")
+        self.assertIn('rel="canonical" href="https://example.github.io/group/"', self.read_html("index.html"))
+        self.assertIn(
+            'rel="canonical" href="https://example.github.io/group/research/"',
+            self.read_html("research/index.html"),
+        )
+        self.assertEqual((self.project / "site.toml").read_bytes(), source)
+
+    def test_site_url_override_rejects_a_path_in_the_origin(self) -> None:
+        result = self.run_build("--site-url", "https://example.github.io/group/", success=False)
+        self.assertIn("base_path", result.stderr)
+        self.assertFalse(self.output.exists())
+
     def test_output_option_places_files_in_the_requested_directory(self) -> None:
         destination = self.workspace / "custom-output"
         destination.mkdir()

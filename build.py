@@ -13,6 +13,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, help="Output directory (default: project dist/)")
     parser.add_argument("--base-path", help="URL prefix, e.g. /group/")
+    parser.add_argument("--site-url", help="Public origin for canonical URLs, e.g. https://username.github.io")
     parser.add_argument("--include-drafts", action="store_true", help="Include draft news for review")
     parser.add_argument("--check", action="store_true", help="Validate without replacing output")
     args = parser.parse_args()

@@ -20,7 +20,7 @@ class BuildResult:
     asset_count: int
 
 
-def load_config(root: Path) -> dict:
+def load_config(root: Path, site_url: str | None = None) -> dict:
     path = root / "site.toml"
     try:
         with path.open("rb") as stream:
@@ -30,6 +30,8 @@ def load_config(root: Path) -> dict:
     site = config.get("site")
     if not isinstance(site, dict):
         raise ContentError(f"{path}: a [site] table is required")
+    if site_url is not None:
+        site["url"] = site_url
     for field in ("name", "full_name", "description", "affiliation", "affiliation_url", "location"):
         site[field] = required_text(site, field, path)
     site["url"] = optional_text(site, "url", path).rstrip("/")
@@ -90,9 +92,9 @@ def _output_path(root: Path, requested: Path | None) -> Path:
     return output
 
 
-def build_site(root: Path, output: Path | None = None, base_path: str | None = None, include_drafts: bool = False, check: bool = False) -> BuildResult:
+def build_site(root: Path, output: Path | None = None, base_path: str | None = None, include_drafts: bool = False, check: bool = False, site_url: str | None = None) -> BuildResult:
     root = root.resolve()
-    config = load_config(root)
+    config = load_config(root, site_url)
     prefix = normalize_base_path(base_path if base_path is not None else config["site"].get("base_path", ""))
     config["site"]["base_path"] = prefix
     content = {
