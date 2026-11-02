@@ -2,7 +2,7 @@
 title: Welcome to the ARGV website
 description: A new home for the group's research, people and publications.
 summary: A new home for the group's research, people and publications.
-date: 2025-01-01
+date: 2026-11-02
 slug: new-argv-website
 tags: [group news]
 author: Alessandro
