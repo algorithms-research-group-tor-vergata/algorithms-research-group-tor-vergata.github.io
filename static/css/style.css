@@ -130,6 +130,8 @@ ul, ol { margin-top: 0; }
 .status-marker > span { width: 7px; height: 7px; border: 1px solid var(--accent); border-radius: 50%; }
 
 /* People, with consistent portraits and biographies. */
+.team-photo { max-width: 48rem; margin: 0 0 3rem; }
+.team-photo figcaption { margin-top: .75rem; color: var(--muted); font-size: .9rem; }
 .people-section { margin-bottom: 4rem; }
 .group-heading { font-size: 2rem; margin-bottom: 2rem; scroll-margin-top: 2rem; }
 .people-list { margin: 0; padding: 0; list-style: none; }

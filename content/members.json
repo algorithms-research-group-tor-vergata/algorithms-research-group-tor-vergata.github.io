@@ -94,7 +94,7 @@
   {
     "id": "emanuele-natale",
     "name": "Emanuele Natale",
-    "role": "Researcher · Université Côte d'Azur",
+    "role": "Senior Researcher · Université Côte d'Azur",
     "group": "collaborators",
     "bio": "Emanuele is a CNRS researcher (HDR) at Université Côte d'Azur, and a collaborator of the group."
   },
@@ -107,5 +107,14 @@
     "email": "fabio.giacomelli@uniroma2.it",
     "website": "https://fabio-giacomelli.github.io/",
     "photo": "img/members/fabio_giacomelli.jpg"
+  },
+  {
+    "id": "riccardo-denni",
+    "name": "Riccardo Denni",
+    "role": "Former PhD Student",
+    "group": "alumni",
+    "bio": "Riccardo is a researcher at CNR-IRPPS. He completed my PhD in Data Science at Sapienza University of Rome (DIAG).",
+    "email": "riccardo.denni@proton.me",
+    "website": "https://rdenni.codeberg.page/"
   }
 ]
